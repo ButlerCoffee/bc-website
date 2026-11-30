@@ -2,6 +2,7 @@
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
+  transform: translateY(calc(-1 * var(--promo-shift, 0px)));
   z-index: 200;
   background: rgba(10,10,10,0.88);
   backdrop-filter: blur(20px);

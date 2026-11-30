@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { useProducts, getProduct } from '../data/productsApi'
@@ -29,6 +29,7 @@ const KEY = `bc_promo_closed_${PROMO.id}`
 export default function PromoBanner() {
   const { lang } = useLang()
   const { products, loading } = useProducts()
+  const ref = useRef(null)
   const [closed, setClosed] = useState(() => {
     try { return localStorage.getItem(KEY) === '1' } catch { return false }
   })
@@ -43,6 +44,25 @@ export default function PromoBanner() {
     return () => document.documentElement.classList.remove('has-promo')
   }, [show])
 
+  // Not sticky: as the page scrolls, slide the whole nav up by the strip's
+  // height so the strip scrolls away and the bar ends up at the top.
+  useEffect(() => {
+    if (!show) return
+    const root = document.documentElement
+    const onScroll = () => {
+      const h = ref.current ? ref.current.offsetHeight : 0
+      root.style.setProperty('--promo-shift', `${Math.min(Math.max(window.scrollY, 0), h)}px`)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      root.style.removeProperty('--promo-shift')
+    }
+  }, [show])
+
   if (!show) return null
 
   const close = () => {
@@ -51,7 +71,7 @@ export default function PromoBanner() {
   }
 
   return (
-    <div className="promo" role="region" aria-label={lang === 'es' ? 'Promoción' : 'Promotion'}>
+    <div ref={ref} className="promo" role="region" aria-label={lang === 'es' ? 'Promoción' : 'Promotion'}>
       <Link to={`/store/product/${PROMO.slug}`} className="promo__link">
         <span className="promo__text promo__text--long">{PROMO.text[lang] || PROMO.text.en}</span>
         <span className="promo__text promo__text--short">{PROMO.short[lang] || PROMO.short.en}</span>
