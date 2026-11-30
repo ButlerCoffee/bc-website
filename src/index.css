@@ -27,7 +27,8 @@
   --r-pill: 999px;
   --ease:   0.2s ease;
 
-  --nav-h: 92px;
+  --bar-h: 92px;                                        /* the nav bar itself */
+  --nav-h: calc(var(--bar-h) + var(--promo-h, 0px));    /* bar + promo strip when shown */
 }
 
 /* ─────────────────────────────────────────────

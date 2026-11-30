@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { useCart, CART_ENABLED } from '../context/CartContext'
 import { useStoreSections } from './StoreNav'
+import PromoBanner from './PromoBanner'
 import './Nav.css'
 
 const LOGO_URL = '/BC_outlineLogo.svg'
@@ -60,6 +61,7 @@ export default function Nav() {
 
   return (
     <nav className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`} ref={drawerRef}>
+      <PromoBanner />
       <div className="nav__bar">
         {/* Logo */}
         <Link to="/" className="nav__logo">

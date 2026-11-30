@@ -16,7 +16,7 @@
 .nav__bar {
   display: flex;
   align-items: center;
-  height: var(--nav-h);
+  height: var(--bar-h);
   padding: 0 20px;
   max-width: 1200px;
   margin: 0 auto;

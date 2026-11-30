@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /checkout
+Disallow: /order/
+
+Sitemap: https://butler.coffee/sitemap.xml
